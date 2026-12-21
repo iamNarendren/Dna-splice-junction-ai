@@ -41,6 +41,13 @@ models_dir = next(
     ),
     current_dir / "models_saved",
 )
+results_dir = current_dir / "results"
+figures_dir = results_dir / "figures"
+
+try:
+    from predict import predict_dna_sequence, extract_sequence_features, SPLICE_SITE_METADATA
+except ImportError:
+    from src.models.predict import predict_dna_sequence, extract_sequence_features, SPLICE_SITE_METADATA
 st.set_page_config(
     page_title="SpliceAI Studio | Genomic Pattern Discovery",
     page_icon="🧬",
