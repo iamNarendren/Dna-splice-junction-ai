@@ -26,21 +26,21 @@ for p in [current_dir, current_dir / "src" / "models"]:
         sys.path.insert(0, p_str)
 
 # Check for models_saved location
-models_dir = current_dir / "models_saved"
-if not models_dir.exists():
-    models_dir = current_dir.parent / "models_saved"
-
-results_dir = current_dir / "results"
-figures_dir = results_dir / "figures"
-
-try:
-    from predict import predict_dna_sequence, extract_sequence_features, SPLICE_SITE_METADATA
-except ImportError:
-    from src.models.predict import predict_dna_sequence, extract_sequence_features, SPLICE_SITE_METADATA
-
-# ==============================================================================
-# PAGE CONFIGURATION & METADATA
-# ==============================================================================
+# Find model artifacts in the project folder or its models_saved subfolder.
+model_locations = [
+    current_dir / "models_saved",
+    current_dir,
+    current_dir.parent / "models_saved",
+]
+models_dir = next(
+    (
+        location
+        for location in model_locations
+        if (location / "best_model.joblib").is_file()
+        and (location / "label_encoder.joblib").is_file()
+    ),
+    current_dir / "models_saved",
+)
 st.set_page_config(
     page_title="SpliceAI Studio | Genomic Pattern Discovery",
     page_icon="🧬",
